@@ -118,6 +118,7 @@ export function IraGuide({
   const [asleep, setAsleep] = useState(false);
   const [intro, setIntro] = useState(false);
   const [petals, setPetals] = useState(false);
+  const [autoPlan, setAutoPlan] = useState(false);
 
   const seen = useRef<Set<string>>(new Set());
   const returning = useRef(false);
@@ -152,8 +153,14 @@ export function IraGuide({
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let met = false;
+    // A shared link (?chat=plan) opens straight into the enquiry questions, even if Ira was hidden.
+    const plan = new URLSearchParams(window.location.search).get("chat") === "plan";
+    if (plan) {
+      setAutoPlan(true);
+      setOpen(true);
+    }
     try {
-      if (sessionStorage.getItem(HIDE_KEY) === "1") setHidden(true);
+      if (!plan && sessionStorage.getItem(HIDE_KEY) === "1") setHidden(true);
       const saved = localStorage.getItem(LANG_KEY);
       if (saved === "kn" || saved === "en") setLang(saved);
       else if (navigator.language.toLowerCase().startsWith("kn")) setLang("kn");
@@ -397,6 +404,7 @@ export function IraGuide({
         {chatMounted && (
           <IraChat
             open={open}
+            autoPlan={autoPlan}
             lang={lang}
             onLang={pickLang}
             face={face}

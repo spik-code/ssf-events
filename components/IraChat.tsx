@@ -271,6 +271,7 @@ function showDate(v: string, lang: Lang) {
  */
 export function IraChat({
   open,
+  autoPlan,
   lang,
   onLang,
   face,
@@ -283,6 +284,8 @@ export function IraChat({
   onHide,
 }: {
   open: boolean;
+  /** Skip the menu and ask the first planning question. */
+  autoPlan: boolean;
   lang: Lang;
   onLang: (l: Lang) => void;
   face: Face;
@@ -331,7 +334,7 @@ export function IraChat({
 
   // Greet once. Clearing the timer on cleanup keeps a dev double-mount to one hello.
   useEffect(() => {
-    ira(["hello"], "start", "wave");
+    ira(autoPlan ? ["hello", "askType"] : ["hello"], autoPlan ? "type" : "start", "wave");
     const pending = timers.current;
     return () => {
       pending.forEach((id) => window.clearTimeout(id));
