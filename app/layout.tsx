@@ -29,6 +29,8 @@ export const metadata: Metadata = {
       "Since 1999 · 5,000+ weddings. Stage, mandap and celebration decor across Kolar, Bengaluru and Karnataka. Life is an event — make it memorable.",
     url: SITE_URL,
   },
+  // The picture itself is app/opengraph-image.jpg (file convention).
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
 };
 
