@@ -96,7 +96,13 @@ export function ScrollExpandHero({
         return;
       }
       setReduced(false);
-      setPlayVideo(!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+      // The reel is a 9:16 phone video: on a wide screen `cover` blows it up ~3x
+      // into a blur, so wide screens keep the sharp landscape photo instead.
+      // shortcut: checked once on load, not on rotate; listen to the query if that matters.
+      setPlayVideo(
+        window.matchMedia("(orientation: portrait)").matches &&
+          !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
+      );
       paint();
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
@@ -120,7 +126,7 @@ export function ScrollExpandHero({
       <div className="xhero-track" ref={trackRef}>
         <div className="xhero-stage">
           <div className="xhero-media" aria-hidden="true">
-            <Image src={bgSrc} alt="" fill priority sizes="100vw" style={{ objectFit: "contain" }} />
+            <Image src={bgSrc} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
             {/* Mounted after hydration, so the photo stays the first paint and
                 shows through until the video has a frame to draw. */}
             {playVideo && videoSrc && (

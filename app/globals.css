@@ -207,8 +207,10 @@ em.script{font-family:"Libre Caslon Text", Georgia, serif; font-style:italic; co
 .xhero-media::after{
   content:""; position:absolute; inset:0;
   background:linear-gradient(180deg,
-    color-mix(in srgb, var(--paper) 62%, transparent) 0%,
-    color-mix(in srgb, var(--paper) 74%, transparent) 46%,
+    color-mix(in srgb, var(--paper) 58%, transparent) 0%,
+    color-mix(in srgb, var(--paper) 18%, transparent) 30%,
+    color-mix(in srgb, var(--paper) 30%, transparent) 55%,
+    color-mix(in srgb, var(--paper) 88%, transparent) 80%,
     var(--paper) 100%);
 }
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
@@ -238,7 +240,9 @@ em.script{font-family:"Libre Caslon Text", Georgia, serif; font-style:italic; co
   display:flex; flex-direction:column; align-items:center; gap:clamp(18px,3vh,30px);
 }
 /* Eyebrow and scroll hint clear out early — the last frame is the crest alone. */
-.xhero-eyebrow{opacity:clamp(0, calc(1 - var(--p) * 2.6), 1)}
+.xhero-eyebrow{opacity:clamp(0, calc(1 - var(--p) * 2.6), 1);
+  /* Small mono text over the photo: a soft paper chip keeps it legible. */
+  background:color-mix(in srgb, var(--paper) 82%, transparent); padding:7px 14px; border-radius:14px}
 .xhero-hint{
   display:flex; flex-direction:column; align-items:center; gap:9px;
   font:500 .68rem/1 "IBM Plex Mono", ui-monospace, monospace;
